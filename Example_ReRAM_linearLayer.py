@@ -106,11 +106,6 @@ valsWdepRe = {"Wexp": valsWdep, "Wsm": valsWdep_smooth, "dWdp": dWdep_dp}
 # plt.show()
 #######################################################################
 
-# values = np.array([5, 7, 8, 3, 6, 8, 9, 6, 3, 2, 1])
-# reram.InitReRAMlayer(values, values, values, values, 3, 3)
-# values = np.array([3, 6, 8, 9, 6, 3, 2, 1])
-# reram.InitReRAMlayer(values, values, values, values, 4, 2)
-
 layer1 = r.RERAM_LAYER(Gpot, Gdep, 3, 3, 4)
 # layer1.PrintReRAMlayer()
 

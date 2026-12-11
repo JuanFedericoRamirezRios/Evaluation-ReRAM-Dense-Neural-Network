@@ -79,8 +79,6 @@ def CtoNpArray(cArray, rows, cols):
     for row in range(rows):
         for col in range(cols):
             npArray[row,col] = l[row*cols + col]
-    
-    print(npArray)
     return npArray
 
     
@@ -131,21 +129,8 @@ class RERAM_LAYER(): # RERAM matrix
             inSize
         )
 
-
-        # Join in dictionaries
-        # s.Wpot = {"Wexp": valsWpot, "Wsm": valsWpot_smooth, "dWdp": dWpot_dp}
-        # s.Wdep = {"Wexp": valsWdep, "Wsm": valsWdep_smooth, "dWdp": dWdep_dp}
-
         s.W = np.random.randn(outSize, inSize) * s.std
-
-        # for row in range(outSize):
-        #     for col in range(inSize):
-        #         s.W[row][col] = row*inSize+col
-
-
-        _ = s.ChangeWs()
-        CtoNpArray(_, outSize, inSize)
-
+        s.W = s.DiscreteWs()
         s.W = s.W.view(nn.TENSOR)
 
         s.b = (np.zeros((outSize, 1))).view(nn.TENSOR) # (outSize, 1)
@@ -153,13 +138,13 @@ class RERAM_LAYER(): # RERAM matrix
         s.Wmax = []; s.Wmin = []; s.Wmean = []; s.Wstd = []
     
     def PrintReRAMlayer(s):
-        handle.PrintReRAMlayer(s.idLayer)
+        # handle.PrintReRAMlayer(s.idLayer)
+        print(s.W)
         
 
-    def ChangeWs(s):
-        # print(CtypesArray(s.W))
-        return handle.ChangeWs(s.idLayer, NpArrayToC(s.W))
-
+    def DiscreteWs(s):
+        cArray = handle.ChangeWs(s.idLayer, NpArrayToC(s.W))
+        return CtoNpArray(cArray, s.W.shape[0], s.W.shape[1])
 
     def __call__(s, input): # Occur when: object(input = X). Forward through the layer.
         """
@@ -188,6 +173,8 @@ class RERAM_LAYER(): # RERAM matrix
         # (outSize, 1)
     def Learning(s, learningRate):
         s.W = s.W - learningRate*s.W.grad # (outSize, inSize)
+        s.W = s.DiscreteWs()
+
         s.b = s.b - learningRate*s.b.grad # (outSize, 1)
 
         s.Wmax.append(s.W.max())

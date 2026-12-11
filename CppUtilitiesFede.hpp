@@ -90,7 +90,7 @@ namespace UTILS_FEDE {
         else version = "Previous to C++98 or custom: " + to_string(standard) + " standard";
         return version;
     };
-    float* Copy1DfloatArray(const float* array, size_t size) {
+    float* Copy1DfloatArray(const float* array, size_t size) { // Be carefull, you must delete the copy of array.
         float* copy = new float[size];
         for(int n = 0; n < size; n++) {
             copy[n] = array[n];

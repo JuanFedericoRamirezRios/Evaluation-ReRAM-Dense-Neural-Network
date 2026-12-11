@@ -1,0 +1,130 @@
+# Evaluation ReRAM on Dense Neural Network
+
+<img src="AttachmentsREADME/NN_3D.png" alt="NN_3D" width="300"/>
+
+
+##### Compiled by *g++.exe (Rev3, Built by MSYS2 project) 14.2.0*: 
+```bash
+g++ -std=c++20 -I -fPIC -shared -o ReRAM.dll ReRAM.cpp
+```
+
+## Experimental data of potentiation and depression
+
+Curves of analog resistive switching and the normalization:
+
+<img src="AttachmentsREADME/Normalization.png" alt="Normalization" width="300"/>
+
+<!-- 
+\left(  \right)
+\frac{}{}
+_{}
+^{}
+\times
+
+^{}_{}
+
+\begin{array}{cl}
+ &  \\
+ &  \\
+ & \\
+\end{array}
+
+\vdots
+
+-->
+
+Normalization of weights:
+$$
+W=\left( \frac{W_{max}-W_{min}}{G_{max}-G_{min}} \right)\left( G-G_{min} \right)+W_{min}
+$$
+
+## Layers
+
+<img src="AttachmentsREADME/Layers.png" alt="Layers" width="300"/>
+
+$B$ Batch
+pixels $=784$
+$i_n$ number of inputs of layer $n$
+$o_m$ number of outputs of layer $m$
+
+Full connected:
+$$
+X_{B \times 784}
+$$
+$$
+\begin{array}{cl}
+\text{Linear} &  \text{ReLU} \\
+z^{0}_{o_0 \times B} & a^{1}_{o_1 \times B} \\
+z^{2}_{o_2 \times B} & a^{3}_{o_3 \times B} \\
+\vdots \\
+z^{N-1}_{10 \times B} &  \\
+\end{array}
+$$
+$$
+Prob. = P^{N} = P_{10 \times B} \\
+Loss = L_{1 \times B}
+$$
+
+Through the Learning:
+
+$$
+\begin{array}{cl}
+W^{0}_{o_0 \times 784} & b^{0}_{o_0 \times 1} \\
+W^{2}_{o_2 \times i_2} & b^{2}_{o_2 \times 1} \\
+\vdots \\
+W^{N-1}_{10 \times i_{N-1}} & b^{N-1}_{10 \times 1} \\
+\end{array}
+$$
+Number of inputs and outputs
+$$
+\begin{array}{cl}
+\text{Linear to ReLU} & \text{On ReLU} \\
+i_1=o_0 & i_1=o_1 \\
+i_3=o_2 & i_3=o_3 \\
+\vdots & \vdots \\
+i_{N-2}=o_{N-3} & i_{N-2}=o_{N-2} \\
+\end{array}
+$$
+
+## Normalization of training, validation and training images
+
+$mean$: Mean of pixels of the training images.
+$std$: Standart deviation of the training images.
+
+$$
+X_{784} = \frac{X_{784}-mean}{std}
+$$
+
+## Inizialization of weights (linear layers)
+
+The inizialitation of ReRAMs by Potentiation.
+
+<img src="AttachmentsREADME/W+_p+.png" alt="W+_p+" width="300"/>
+
+Resolution near $W \simeq 0$ is ${\frac{dW}{dp}}|_{W \simeq 0}= {\frac{\Delta W}{\text{1 pulse}}}|_{W \simeq 0} = \Delta W_0$ 
+
+If $\Delta W_0 < \frac{1}{\sqrt{i/2}}$:
+Kaming He init to avoid Vanishing
+
+$$
+W_{o \times i}=randn_{o \times i}*\left( \frac{1}{\sqrt{i/2}} \right)
+$$
+
+where $randn$ have normal distribution
+<img src="AttachmentsREADME/NormDistr.png" alt="NormDistr" width="300"/>
+
+If $\Delta W_0 \ge \frac{1}{\sqrt{i/2}}$:
+
+## Creation of sintetic potentiation and depression curve to probe the framework
+
+### Creation of potentiation curve
+
+### Creation of depression curve
+
+
+
+
+
+
+
+

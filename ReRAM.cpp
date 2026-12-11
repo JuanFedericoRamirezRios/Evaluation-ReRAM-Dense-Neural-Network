@@ -21,6 +21,7 @@ private:
     int totalPulses;
 
     float* W;
+    float* newWs;
     int rows;
     int cols;
 
@@ -91,7 +92,7 @@ public:
 
     };
     
-    void ChangeW(float& W, float newW) {
+    void ChangeW(float& W, const float newW) {
         float Wcurrent = W;      
         if(W < newW) {
             for(int p = 0; p < Ppot_max; p++) {
@@ -100,7 +101,7 @@ public:
                     W = valsWpot[p];
                     // cout << W << " ";
                     if(W >= newW) {
-                        cout << valsWpot[p] << " ";
+                        // cout << valsWpot[p] << " ";
                         break;
                     }
                 }
@@ -112,7 +113,7 @@ public:
                     W = valsWdep[p];
                     // cout << W << " ";
                     if(W <= newW) {
-                        cout << valsWpot[p] << " ";
+                        // cout << valsWpot[p] << " ";
                         break;
                     }
                 }
@@ -128,23 +129,20 @@ public:
 
         
     }
-    float* ChangeWs(const float* newWs) {
-        cout << endl;
-        cout << Ppot_max << endl;
-        for(int n = 0; n < Ppot_max; n++) {
-            cout << valsWpot[n] << " ";
-        }
-        cout << endl;
-
+    float* ChangeWs(const float* newW) {
+        // for(int n = 0; n < Ppot_max; n++) {
+        //     cout << valsWdep[n] << " ";
+        // }
+        // cout << endl;
 
         for(int row = 0; row < rows; row++) {
             for(int col = 0; col < cols; col++) {
-                ChangeW(W[row*cols + col], newWs[row*cols + col]);
+                ChangeW(W[row*cols + col], newW[row*cols + col]);
             }
-            cout << endl;
         }
+        newWs = Copy1DfloatArray(W, rows*cols);
 
-        return Copy1DfloatArray(W, rows*cols);
+        return newWs;
     };
     void PrintReRAMlayer(int numReRAMlayer) {
         cout << "ReRAM layer " << numReRAMlayer << ":" << endl;
@@ -159,6 +157,7 @@ public:
     ~RERAM_LAYER() {
         
         delete(W);
+        delete(newWs);
         delete(valsWpot); delete(valsWpot_smooth);
         delete(valsWdep); delete(valsWdep_smooth);
 
@@ -170,16 +169,16 @@ extern "C" {
     vector<RERAM_LAYER*> layers;
     
     int InitReRAMlayer(
-        int Ppot_max,
-        float* valsWpot, // (Ppot_max)
-        float* valsWpot_smooth, // (Ppot_max)
+    int Ppot_max,
+    float* valsWpot, // (Ppot_max)
+    float* valsWpot_smooth, // (Ppot_max)
 
-        int Pdep_max,
-        float* valsWdep, // (Pdep_max)
-        float* valsWdep_smooth, // (Pdep_max)
+    int Pdep_max,
+    float* valsWdep, // (Pdep_max)
+    float* valsWdep_smooth, // (Pdep_max)
 
-        int rows,
-        int cols
+    int rows,
+    int cols
     ) {
         cout << "Init ReRAM layer: " << layers.size() << endl;
         RERAM_LAYER* ReRAMlayerObj = new RERAM_LAYER (
@@ -207,19 +206,14 @@ extern "C" {
         // cout << "final: " << _ << endl;
         // cout << endl;
 
-        cout << endl;
-        cout << layers[idLayer]->valsWpot[0] << endl;
-        cout << endl;
-
-
         return idLayer; // Return the index of layer
         
 
     }
     float* ChangeWs(int idLayer, float* newW) {
-        cout << endl;
-        cout << layers[idLayer]->valsWpot[0] << endl;
-        cout << endl;
+        // cout << endl;
+        // cout << layers[idLayer]->valsWpot[0] << endl;
+        // cout << endl;
     
         return layers[idLayer]->ChangeWs(newW);
     }
