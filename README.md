@@ -48,10 +48,10 @@ $i_n$ number of inputs of layer $n$
 $o_m$ number of outputs of layer $m$
 
 Full connected:
+
 $$
 X_{B \times 784}
 $$
-
 $$
 \begin{array}{cl}
 \text{Linear} &  \text{ReLU} \\
