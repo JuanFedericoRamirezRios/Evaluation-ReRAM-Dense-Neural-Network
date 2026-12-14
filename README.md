@@ -51,6 +51,7 @@ Full connected:
 $$
 X_{B \times 784}
 $$
+
 $$
 \begin{array}{cl}
 \text{Linear} &  \text{ReLU} \\
@@ -60,6 +61,7 @@ z^{2}_{o_2 \times B} & a^{3}_{o_3 \times B} \\
 z^{N-1}_{10 \times B} &  \\
 \end{array}
 $$
+
 $$
 Prob. = P^{N} = P_{10 \times B} \\
 Loss = L_{1 \times B}
@@ -104,7 +106,7 @@ The inizialitation of ReRAMs by Potentiation.
 Resolution near $W \simeq 0$ is ${\frac{dW}{dp}}|_{W \simeq 0}= {\frac{\Delta W}{\text{1 pulse}}}|_{W \simeq 0} = \Delta W_0$ 
 
 If $\Delta W_0 < \frac{1}{\sqrt{i/2}}$:
-Kaming He init to avoid Vanishing
+Kaming He init to avoid Vanish
 
 $$
 W_{o \times i}=randn_{o \times i}*\left( \frac{1}{\sqrt{i/2}} \right)
