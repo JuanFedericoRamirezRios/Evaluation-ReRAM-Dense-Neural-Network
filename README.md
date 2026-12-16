@@ -61,7 +61,6 @@ z^{2}_{o_2 \times B} & a^{3}_{o_3 \times B} \\
 z^{N-1}_{10 \times B} &  \\
 \end{array}
 $$
-
 $$
 Prob. = P^{N} = P_{10 \times B} \\
 Loss = L_{1 \times B}
@@ -97,25 +96,68 @@ $$
 X_{784} = \frac{X_{784}-mean}{std}
 $$
 
-## Inizialization of weights (linear layers)
+## Init of weights (linear layers)
 
-The inizialitation of ReRAMs by Potentiation.
+The initialization of ReRAMs through Potentiation.
 
 <img src="AttachmentsREADME/W+_p+.png" alt="W+_p+" width="300"/>
 
 Resolution near $W \simeq 0$ is ${\frac{dW}{dp}}|_{W \simeq 0}= {\frac{\Delta W}{\text{1 pulse}}}|_{W \simeq 0} = \Delta W_0$ 
 
 If $\Delta W_0 < \frac{1}{\sqrt{i/2}}$:
-Kaming He init to avoid Vanish
+Kaming He init to avoid Vanish problem
 
 $$
 W_{o \times i}=randn_{o \times i}*\left( \frac{1}{\sqrt{i/2}} \right)
 $$
 
 where $randn$ have normal distribution
-<img src="AttachmentsREADME/NormDistr.png" alt="NormDistr" width="300"/>
+<img src="AttachmentsREADME/NormDistr.png" alt="NormDistr" width="150"/>
 
 If $\Delta W_0 \ge \frac{1}{\sqrt{i/2}}$:
+
+$$
+W_{o \times i}=W(0 \text{pulses} \pm 1 \text{pulse})_{o \times i}
+$$
+
+Where $\pm 1 \text{pulse}$: Random
+
+Init of $b$:
+
+$$
+b_{o \times 1} = \text{zeros}_{o \times 1}
+$$
+
+## Forward
+
+Forward through linear layers:
+
+$$
+z^0_{o_0 \times B} = W^0_{o_0 \times 784}(X_{B \times 784})^T + (b^0 b^0 \cdots)_{o_0 \times B} \\
+\vdots \\
+z^l_{o \times B} = W^l_{o \times i}(X_{B \times i})^T + (b^l b^l \cdots)_{o \times B}
+$$
+
+Where $l$ is the number of layer.
+
+Forward through ReLU layers:
+
+$$
+a^l_{o \times B} = ReLU(z^{l-1}_{i \times B}) \text{ }, o = i
+$$
+
+Softmax and cross entropy through the last layer $z^{N-1}_{10 \times B}$.
+
+Softmax:
+
+$$
+P_{10 \times B} = \frac{(e^{z^2})_{10 \times B}}{\left( \sum_{j}^{10} e^{z^2_{ji}} \right)_{1 \times B}} = \widehat{y}_{_{10 \times B}}
+$$
+
+Where $\sum_{j}^{10} e^{z^2_{ji}}$ is the sum of each column of $(e^{z^2})_{10 \times B}$.
+
+
+
 
 ## Creation of sintetic potentiation and depression curve to probe the framework
 
