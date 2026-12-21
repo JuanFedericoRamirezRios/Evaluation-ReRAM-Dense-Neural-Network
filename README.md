@@ -103,7 +103,10 @@ The initialization of ReRAMs through Potentiation.
 
 <img src="AttachmentsREADME/W+_p+.png" alt="W+_p+" width="300"/>
 
-Resolution near $W \simeq 0$ is $\eval{\frac{dW}{dp}}_{W \simeq 0}$ fsd $= \frac{\Delta W}{\text{1 pulse}}|_{W \simeq 0} = \Delta W_0$.
+Resolution near $W \simeq 0$ is $\frac{dW}{dp} |_{W \simeq 0}$ 
+
+
+fsd $= \frac{\Delta W}{\text{1 pulse}}|_{W \simeq 0} = \Delta W_0$.
 
 If $\Delta W_0 < \frac{1}{\sqrt{i/2}}$:
 Kaming He init to avoid Vanish problem
