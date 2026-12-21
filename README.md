@@ -117,6 +117,7 @@ W_{o \times i}=randn_{o \times i}*\left( \frac{1}{\sqrt{i/2}} \right)
 $$
 
 where $randn$ have normal distribution
+
 <img src="AttachmentsREADME/NormDistr.png" alt="NormDistr" width="150"/>
 
 If $\Delta W_0 \ge \frac{1}{\sqrt{i/2}}$:
@@ -161,6 +162,49 @@ $$
 
 Where $\sum_{j}^{10} e^{z^2_{ji}}$ is the sum of each column of $(e^{z^2})_{10 \times B}$.
 
+Cross entropy to calculate loss $L$ using prob. of each correct label of the Batch $P_{a}, P_{b}, \cdots$:
+
+$$
+e^{L}_{1 \times B} = \left( P_{a} P_{b} \cdots \right)_{1 \times B} \\
+L_{1 \times B} = -Ln(e^{L})_{1 \times B}
+$$
+
+$$
+cost = \frac{\sum_{i}^{B} L_{1i}}{B} 
+$$
+
+## Backward
+
+Backward in the last linear layer:
+
+$$
+grad(z^{N-1}_{10 \times B}) = \frac{\partial L}{\partial z^{N-1}}_{10 \times B} = \widehat{y}_{10 \times B} - y_{10 \times B}
+$$
+
+Where $y_{10 \times B}$ is composed by one hot vectors of correct labels:
+
+$$
+y_{10 \times B} = 
+\begin{pmatrix}
+0 & 1 & 0 & \cdots \\
+1 & 0 & 0 & \cdots \\
+\vdots & \vdots & \vdots & \ddots  \\
+0 & 0 & 1 &
+\end{pmatrix}_{10 \times B}
+$$
+
+Backward on linear layer:
+
+$$
+grad(W^{l}_{o \times i}) = \frac{\partial L}{\partial W^l_{o \times i}} = \frac{\partial L}{\partial z^l} \frac{\partial z^l}{\partial W^l} \\
+= \frac{\partial L}{\partial z^l_{o \times B}} (a^{L-1}_{i \times B})^T
+$$
+
+For each element of $W^L_{o \times i}$, the gradient respect to number of pulses $p$:
+
+$$
+\frac{\partial L}{\partial p} = 
+$$
 
 
 
