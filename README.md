@@ -197,14 +197,65 @@ Backward on linear layer:
 
 $$
 grad(W^{l}_{o \times i}) = \frac{\partial L}{\partial W^l_{o \times i}} = \frac{\partial L}{\partial z^l} \frac{\partial z^l}{\partial W^l} \\
-= \frac{\partial L}{\partial z^l_{o \times B}} (a^{L-1}_{i \times B})^T
+= \frac{\partial L}{\partial z^l_{o \times B}} (a^{l-1}_{i \times B})^T
 $$
 
 For each element of $W^L_{o \times i}$, the gradient respect to number of pulses $p$:
 
 $$
-\frac{\partial L}{\partial p} = 
+\frac{\partial L}{\partial p} = \frac{\partial L}{\partial W} \frac{\partial W}{\partial p}
 $$
+
+Training of each ReRAM:
+
+$$
+p = p + \alpha \frac{\partial L}{\partial p}
+$$
+
+where $\alpha$ is the Learing rate to the potentiation or depression.
+
+If $\frac{\partial L}{\partial W} < 0$, so $\Delta W > 0$
+
+<img src="AttachmentsREADME/W+_p+.png" alt="W+_p+" width="300"/>
+
+Using $\frac{\partial W}{\partial p_+}$ of *smooth version*
+
+$$
+\frac{\partial L}{\partial p_+} = \left| \frac{\partial L}{\partial W} \frac{\partial W}{\partial p_+} \right|
+$$
+
+So, the Training through the Potentiation is
+
+$$
+p_+ = p_+ + \alpha _+ \frac{\partial L}{\partial p_+}
+$$
+
+with $\alpha _+ \frac{\partial L}{\partial p_+}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
+
+But, the Learning uses the *experimental version* (no smooth) $W(p_+)$. Thus, the Forward is more realistic.
+
+If $\frac{\partial L}{\partial W} > 0$, so $\Delta W < 0$
+
+<img src="AttachmentsREADME/W-_p-.png" alt="W-_p-" width="300"/>
+
+Using $\frac{\partial W}{\partial p_-}$ of *smooth version*
+
+$$
+\frac{\partial L}{\partial p_-} = \left| \frac{\partial L}{\partial W} \frac{\partial W}{\partial p_-} \right|
+$$
+
+So, the Training through the Depression is
+
+$$
+p_- = p_- + \alpha _- \frac{\partial L}{\partial p_-}
+$$
+
+with $\alpha _- \frac{\partial L}{\partial p_-}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
+
+But, the Learning uses the *experimental version* (no smooth) $W(p_-)$. Thus, the Forward is more realistic.
+
+Backward through the bias:
+
 
 
 
