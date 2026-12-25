@@ -141,7 +141,7 @@ Forward through linear layers:
 $$
 z^0_{o_0 \times B} = W^0_{o_0 \times 784}(X_{B \times 784})^T + (b^0 b^0 \cdots)_{o_0 \times B} \\
 \vdots \\
-z^l_{o \times B} = W^l_{o \times i}(X_{B \times i})^T + (b^l b^l \cdots)_{o \times B}
+z^l_{o \times B} = W^l_{o \times i} a_{i \times B}^{l-1} + (b^l b^l \cdots)_{o \times B}
 $$
 
 Where $l$ is the number of layer.
@@ -160,7 +160,7 @@ $$
 P_{10 \times B} = \frac{(e^{z^2})_{10 \times B}}{\left( \sum_{j}^{10} e^{z^2_{ji}} \right)_{1 \times B}} = \widehat{y}_{_{10 \times B}}
 $$
 
-Where $\sum_{j}^{10} e^{z^2_{ji}}$ is the sum of each column of $(e^{z^2})_{10 \times B}$.
+Where $\sum_{j}^{10} e^{z^2_{ji}}$ is the sum over the columns of $(e^{z^2})_{10 \times B}$.
 
 Cross entropy to calculate loss $L$ using prob. of each correct label of the Batch $P_{a}, P_{b}, \cdots$:
 
@@ -178,7 +178,7 @@ $$
 Backward in the last linear layer:
 
 $$
-grad(z^{N-1}_{10 \times B}) = \frac{\partial L}{\partial z^{N-1}}_{10 \times B} = \widehat{y}_{10 \times B} - y_{10 \times B}
+grad(z^{N-1}_{10 \times B}) = \left(\frac{\partial L}{\partial z^{N-1}}\right)_{10 \times B} = \widehat{y}_{10 \times B} - y_{10 \times B}
 $$
 
 Where $y_{10 \times B}$ is composed by one hot vectors of correct labels:
@@ -193,10 +193,13 @@ y_{10 \times B} =
 \end{pmatrix}_{10 \times B}
 $$
 
-Backward on linear layer:
+Backward on linear layers:
 
 $$
-grad(W^{l}_{o \times i}) = \frac{\partial L}{\partial W^l_{o \times i}} = \frac{\partial L}{\partial z^l} \frac{\partial z^l}{\partial W^l} \\
+grad(W^{l}_{o \times i}) = \left(\frac{\partial L}{\partial W^l}\right)_{o \times i} = \frac{\partial L}{\partial z^l} \frac{\partial z^l}{\partial W^l}
+$$
+
+$$
 = \frac{\partial L}{\partial z^l_{o \times B}} (a^{l-1}_{i \times B})^T
 $$
 
@@ -212,7 +215,7 @@ $$
 p = p + \alpha \frac{\partial L}{\partial p}
 $$
 
-where $\alpha$ is the Learing rate to the potentiation or depression.
+where $\alpha$ is the Learing rate of the potentiation or depression.
 
 If $\frac{\partial L}{\partial W} < 0$, so $\Delta W > 0$
 
@@ -255,6 +258,40 @@ with $\alpha _- \frac{\partial L}{\partial p_-}$ must be round to an integer and
 But, the Learning uses the *experimental version* (no smooth) $W(p_-)$. Thus, the Forward is more realistic.
 
 Backward through the bias:
+
+$$
+grad(b^l) = \left( \frac{\partial L}{\partial b^l} \right)_{o \times 1} = \frac{\partial z^l}{\partial b^l} \frac{\partial L}{\partial z^l} = I \frac{\partial L}{\partial z^l}
+$$
+
+$$
+= \begin{pmatrix}
+\sum_{j}^{B} \frac{\partial L}{\partial z^l_{1j}} \\
+\vdots \\
+\sum_{j}^{B} \frac{\partial L}{\partial z^l_{oj}} 
+\end{pmatrix}_{o \times 1}
+$$
+
+Where $\sum_{j}^{B} \frac{\partial L}{\partial z^l_{oj}}$ is the sum over the rows of $z^{l}_{o \times B}$
+
+So, the Training is:
+
+$$
+b^l_{o \times 1} = b^l_{o \times 1} - \alpha_b \left( \frac{\partial L}{\partial b^l} \right)_{o \times 1}
+$$
+
+where $\alpha_b$ is the Learing rate of the bias.
+
+Remember: $z^l_{o \times B} = W^l_{o \times i} a_{i \times B}^{l-1} + (b^l b^l \cdots)_{o \times B}$, so:
+
+$$
+grad(a^{l-1}) = \frac{\partial z^l}{\partial a^{l-1}} \frac{\partial L}{\partial z^l}
+$$
+
+$$
+\left( \frac{\partial L}{\partial a^{l-1}} \right)_{i \times B} = (W^l_{o \times i})^T \left( \frac{\partial L}{\partial z^{l}} \right)_{o \times B}
+$$
+
+Backward through the ReLU layers:
 
 
 
