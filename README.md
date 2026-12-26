@@ -230,7 +230,7 @@ $$
 So, the Training through the Potentiation is
 
 $$
-p_+ = p_+ + \alpha _+ \frac{\partial L}{\partial p_+}
+p_+ = p_+ + \alpha_+ \frac{\partial L}{\partial p_+}
 $$
 
 with $\alpha_+ \frac{\partial L}{\partial p_+}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
@@ -250,10 +250,10 @@ $$
 So, the Training through the Depression is
 
 $$
-p_- = p_- + \alpha _- \frac{\partial L}{\partial p_-}
+p_- = p_- + \alpha_- \frac{\partial L}{\partial p_-}
 $$
 
-with $\alpha _- \frac{\partial L}{\partial p_-}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
+with $\alpha_- \frac{\partial L}{\partial p_-}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
 
 But, the Learning uses the *experimental version* (no smooth) $W(p_-)$. Thus, the Forward is more realistic.
 
@@ -297,7 +297,20 @@ $$
 grad(z^{l-1}_{i \times B}) = \left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \frac{\partial L}{\partial a^{l}} \frac{\partial a^l}{\partial z^{l-1}}
 $$
 
+<img src="AttachmentsREADME/ReLU_gradReLU.png" alt="ReLU_gradReLU" width="150"/>
+
 On the ReLU layers, the number of inputs is equal of the outputs, i.e. $i=o$.
+
+$$
+\left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \left( \frac{\partial L}{\partial a^{l}_{ij}} \delta_{z^{l-1}_{ij}>0} \right)_{o \times B}
+$$
+
+where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
+
+## Accuracy using validation data
+
+After each epoch
+
 
 
 ## Creation of sintetic potentiation and depression curve to probe the framework
