@@ -305,8 +305,7 @@ $$
 \left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \left( \frac{\partial L}{\partial a^{l}_{ij}} \delta_{z^{l-1}_{ij}>0} \right)_{o \times B}
 $$
 
-where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta 
-
+where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta
 equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
 
 ## Accuracy using validation data
