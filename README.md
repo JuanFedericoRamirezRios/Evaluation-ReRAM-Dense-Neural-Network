@@ -233,7 +233,7 @@ $$
 p_+ = p_+ + \alpha _+ \frac{\partial L}{\partial p_+}
 $$
 
-with $\alpha _+ \frac{\partial L}{\partial p_+}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
+with $\alpha_+ \frac{\partial L}{\partial p_+}$ must be round to an integer and is a metric of the **cost of ReRAM Training**.
 
 But, the Learning uses the *experimental version* (no smooth) $W(p_+)$. Thus, the Forward is more realistic.
 
@@ -293,7 +293,11 @@ $$
 
 Backward through the ReLU layers:
 
+$$
+grad(z^{l-1}_{i \times B}) = \left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \frac{\partial L}{\partial a^{l}} \frac{\partial a^l}{\partial z^{l-1}}
+$$
 
+On the ReLU layers, the number of inputs is equal of the outputs, i.e. $i=o$.
 
 
 ## Creation of sintetic potentiation and depression curve to probe the framework
