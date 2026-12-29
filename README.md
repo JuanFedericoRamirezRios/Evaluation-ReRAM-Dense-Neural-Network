@@ -305,21 +305,93 @@ $$
 \left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \left( \frac{\partial L}{\partial a^{l}_{ij}} \delta_{z^{l-1}_{ij}>0} \right)_{o \times B}
 $$
 
-where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta
+where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta or Heaviside step function,
+
 equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
 
 ## Accuracy using validation data
 
-After each epoch
+After each epoch using validation data: 
+&emsp;Forward → $z^{N-1}_{10 \times B}$
+&emsp;&emsp;Softmax → $P_{10 \times B}$
 
+Predictions using maximum value of each row:
 
+$$
+Pe_{1 \times B} = \left( P_{1_{max}} \cdots P_{B_{max}} \right)_{1 \times B}
+$$
+
+$$
+Accuracy = \frac{\sum_{1}^{\# \text{Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\# \text{validation data}}
+$$
+
+where $y_{1 \times B}$ is composed by the labels of the validation data.
 
 ## Creation of sintetic potentiation and depression curve to probe the framework
 
 ### Creation of potentiation curve
 
+<img src="AttachmentsREADME/G_p+.png" alt="G_p+" width="300"/>
+
+$$
+G = ap^3 + bp^2 + m_1 p + G_{min}
+$$
+
+$$
+\frac{dG}{dp} = 3ap^2 + 2bp + m_1
+$$
+
+$$
+m_2 = 3ap^2_{max} + 2bp_{max} + m_1
+$$
+
+$$
+G_{max} = ap^3_{max} + bp^2_{max} + m_1 p_{max} + G_{min}
+$$
+
+$$
+a = \frac{p_{max}(m_1 + m_2) - 2(G_{max}-G_{min})}{p^3_{max}}
+$$
+
+$$
+b = \frac{m_2 - m_1 - 3ap^2_{max}}{2p_{max}}
+$$
+
+When $G(p)$ is lineal:
+
+$$
+m_1 = m_2 = \frac{G_{max} - G_{min}}{p_{max}}
+$$
+
 ### Creation of depression curve
 
+<img src="AttachmentsREADME/G_p-.png" alt="G_p-" width="300"/>
+
+$$
+G = ap^3 + bp^2 + m_1 p + G_{max}
+$$
+
+$$
+m_2 = 3ap^2_{max} + 2bp_{max} + m_1
+$$
+
+$$
+G_{min} = ap^3_{max} + bp^2_{max} + m_1 p_{max} + G_{max}
+$$
+
+$$
+a = \frac{p_{max}(m_1 + m_2) - 2(G_{min}-G_{max})}{p^3_{max}}
+$$
+
+$$
+b = \frac{m_2 - m_1 - 3ap^2_{max}}{2p_{max}}
+$$
+
+When $G(p)$ is lineal:
+
+$$
+m_1 = m_2 = \frac{G_{min} - G_{max}}{p_{max}}
+$$
 
 
 
