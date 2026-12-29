@@ -312,7 +312,9 @@ equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
 ## Accuracy using validation data
 
 After each epoch using validation data: 
+
 &emsp;Forward → $z^{N-1}_{10 \times B}$
+
 &emsp;&emsp;Softmax → $P_{10 \times B}$
 
 Predictions using maximum value of each row:
@@ -322,7 +324,7 @@ Pe_{1 \times B} = \left( P_{1_{max}} \cdots P_{B_{max}} \right)_{1 \times B}
 $$
 
 $$
-Accuracy = \frac{\sum_{1}^{\# \text{Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\# \text{validation data}}
+Accuracy = \frac{\sum_{1}^{# \text{Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{# \text{validation data}}
 $$
 
 where $y_{1 \times B}$ is composed by the labels of the validation data.
