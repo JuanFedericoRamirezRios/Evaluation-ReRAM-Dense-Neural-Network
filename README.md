@@ -324,7 +324,7 @@ Pe_{1 \times B} = \left( P_{1_{max}} \cdots P_{B_{max}} \right)_{1 \times B}
 $$
 
 $$
-Accuracy = \frac{\sum_{1}^{# \text{Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{# \text{validation data}}
+Accuracy = \frac{\sum_{1}^{\text{# Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\text{# validation data}}
 $$
 
 where $y_{1 \times B}$ is composed by the labels of the validation data.
