@@ -306,7 +306,8 @@ $$
 $$
 
 Where $\delta_{z^{l-1}_{ij}>0}$ is the Heaviside step function 
-$H(z^{l-1}_{ij})$ equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
+$H(z^{l-1}_{ij})$ equals 1 when 
+$z^{l-1}_{ij}>0$ and 0 in other case.
 
 ## Accuracy using validation data
 
