@@ -324,7 +324,7 @@ Pe_{1 \times B} = \left( P_{1_{max}} \cdots P_{B_{max}} \right)_{1 \times B}
 $$
 
 $$
-Accuracy = \frac{\sum_{1}^{\text{# Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\text{# validation data}}
+Accuracy = \frac{\sum_{1}^{\text{num. Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\text{num. validation data}}
 $$
 
 where $y_{1 \times B}$ is composed by the labels of the validation data.
@@ -395,7 +395,17 @@ $$
 m_1 = m_2 = \frac{G_{min} - G_{max}}{p_{max}}
 $$
 
+Emulation of experimental noise:
 
+$$
+G_{exp} = G + \text{Gaussian noise}
+$$
+
+Where Gaussian noise have mean $=0$ and $\sigma_{noise} > 0$.
+
+<img src="AttachmentsREADME/G_noise.png" alt="G_noise" width="300"/>
+
+One conductivity $G$ per pulse.
 
 
 
