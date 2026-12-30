@@ -305,7 +305,7 @@ $$
 \left( \frac{\partial L}{\partial z^{l-1}} \right)_{i \times B} = \left( \frac{\partial L}{\partial a^{l}_{ij}} \delta_{z^{l-1}_{ij}>0} \right)_{o \times B}
 $$
 
-where $\delta_{z^{l-1}_{ij}>0}$ is the Kronecker delta or Heaviside step function,
+where $\delta_{z^{l-1}_{ij}>0}$ is the Heaviside step function $H(z^{l-1}_{ij})$,
 
 equals 1 when $z^{l-1}_{ij}>0$ and 0 in other case.
 
@@ -327,7 +327,7 @@ $$
 Accuracy = \frac{\sum_{1}^{\text{num. Batches}} \sum_{1}^{B} \delta_{Pe_j y_j}}{\text{num. validation data}}
 $$
 
-where $y_{1 \times B}$ is composed by the labels of the validation data.
+where $\delta_{Pe_j y_j}$ is the Dirac delta equals 1 when $Pe_j = y_j$ and $y_{1 \times B}$ is composed by the labels of the validation data.
 
 ## Creation of sintetic potentiation and depression curve to probe the framework
 
